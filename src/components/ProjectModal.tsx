@@ -142,25 +142,25 @@ export default function ProjectModal({
   const isInstagram = activeVideoUrl.includes('instagram.com');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1A1A1A]/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-5xl bg-[#FFFFFF] border-2 border-[#1A1A1A] shadow-[12px_12px_0px_#1A1A1A] overflow-hidden my-auto text-[#1A1A1A]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1d1d1f]/85 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#e0e0e0] overflow-hidden my-auto text-[#1d1d1f]">
         
         {/* Modal Top Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-[#1A1A1A] bg-[#F2F2F2]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e0e0e0] bg-[#ffffff]">
           <div className="flex items-center gap-3">
-            <span className="px-2.5 py-1 bg-[#1A1A1A] text-[#F2F2F2] font-mono text-[10px] tracking-wider uppercase font-bold">
+            <span className="px-2.5 py-1 bg-[#1d1d1f] text-[#ffffff] font-mono text-[10px] tracking-wider uppercase font-bold">
               {project.category}
             </span>
             <span
-              className={`px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase font-bold border border-[#1A1A1A] ${
+              className={`px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase font-bold border border-[#e0e0e0] ${
                 currentForm.aspectRatio === '9:16'
-                  ? 'bg-[#EAB308] text-black font-extrabold shadow-[2px_2px_0px_#1A1A1A]'
-                  : 'bg-[#1A1A1A] text-[#F2F2F2]'
+                  ? 'bg-[#EAB308] text-black font-extrabold'
+                  : 'bg-[#1d1d1f] text-[#ffffff]'
               }`}
             >
               {currentForm.aspectRatio === '9:16' ? '9:16 REEL' : '16:9 WIDE'}
             </span>
-            <span className="font-mono text-xs text-[#1A1A1A]/60 hidden sm:inline">
+            <span className="font-mono text-xs text-[#1d1d1f]/60 hidden sm:inline">
               {project.year} • {project.duration}
             </span>
           </div>
@@ -172,7 +172,7 @@ export default function ProjectModal({
                   setEditMode(!editMode);
                   setEditForm(project);
                 }}
-                className="px-3 py-1.5 text-xs font-mono font-bold uppercase border-2 border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F2F2F2] transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 text-xs font-mono font-bold uppercase border border-[#e0e0e0] hover:bg-[#1d1d1f] hover:text-[#ffffff] transition-colors flex items-center gap-1.5"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>{editMode ? 'Exit Editor' : 'Edit / Replace Video'}</span>
@@ -181,7 +181,7 @@ export default function ProjectModal({
             <button
               onClick={onClose}
               aria-label="Close project modal"
-              className="p-1.5 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F2F2F2] transition-colors"
+              className="p-1.5 border border-[#e0e0e0] hover:bg-[#1d1d1f] hover:text-[#ffffff] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -190,7 +190,7 @@ export default function ProjectModal({
 
         {/* Status Message Notification */}
         {statusMsg && (
-          <div className="px-6 py-2 bg-[#1A1A1A] text-[#F2F2F2] text-xs font-mono flex items-center gap-2">
+          <div className="px-6 py-2 bg-[#1d1d1f] text-[#ffffff] text-xs font-mono flex items-center gap-2">
             <Check className="w-3.5 h-3.5 text-green-400" />
             <span>{statusMsg}</span>
           </div>
@@ -201,11 +201,11 @@ export default function ProjectModal({
           
           {/* Easy Video Editor Panel (Owner Only) */}
           {isOwner && editMode && (
-            <div className="mb-6 p-5 bg-[#F2F2F2] border-2 border-[#1A1A1A] space-y-5 text-xs font-mono shadow-[4px_4px_0px_#1A1A1A]">
-              <div className="flex items-center justify-between border-b border-[#1A1A1A] pb-3">
+            <div className="mb-6 p-5 bg-[#ffffff] border border-[#e0e0e0] space-y-5 text-xs font-mono">
+              <div className="flex items-center justify-between border-b border-[#e0e0e0] pb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse" />
-                  <h4 className="text-sm font-bold tracking-wider uppercase text-[#1A1A1A]">
+                  <h4 className="text-sm font-bold tracking-wider uppercase text-[#1d1d1f]">
                     WORKING EDIT SUITE — REPLACE FOOTAGE &amp; SPECS
                   </h4>
                 </div>
@@ -237,12 +237,12 @@ export default function ProjectModal({
                     type="button"
                     onClick={() => videoFileInputRef.current?.click()}
                     disabled={isUploading}
-                    className="w-full py-3 px-3 bg-[#FFFFFF] border-2 border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F2F2F2] transition-colors flex items-center justify-center gap-2 font-bold uppercase shadow-[2px_2px_0px_#1A1A1A]"
+                    className="w-full py-3 px-3 bg-[#FFFFFF] border border-[#e0e0e0] hover:bg-[#1d1d1f] hover:text-[#ffffff] transition-colors flex items-center justify-center gap-2 font-bold uppercase"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload Video File</span>
                   </button>
-                  <p className="text-[10px] text-[#1A1A1A]/60 mt-1 text-center">
+                  <p className="text-[10px] text-[#1d1d1f]/60 mt-1 text-center">
                     Select MP4/MOV from device
                   </p>
                 </div>
@@ -260,12 +260,12 @@ export default function ProjectModal({
                     type="button"
                     onClick={() => thumbFileInputRef.current?.click()}
                     disabled={isUploading}
-                    className="w-full py-3 px-3 bg-[#FFFFFF] border-2 border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F2F2F2] transition-colors flex items-center justify-center gap-2 font-bold uppercase shadow-[2px_2px_0px_#1A1A1A]"
+                    className="w-full py-3 px-3 bg-[#FFFFFF] border border-[#e0e0e0] hover:bg-[#1d1d1f] hover:text-[#ffffff] transition-colors flex items-center justify-center gap-2 font-bold uppercase"
                   >
                     <ImageIcon className="w-3.5 h-3.5" />
                     <span>Upload Cover Photo</span>
                   </button>
-                  <p className="text-[10px] text-[#1A1A1A]/60 mt-1 text-center">
+                  <p className="text-[10px] text-[#1d1d1f]/60 mt-1 text-center">
                     Custom thumbnail poster
                   </p>
                 </div>
@@ -275,7 +275,7 @@ export default function ProjectModal({
                   <select
                     onChange={(e) => handleApplyPreset(e.target.value)}
                     defaultValue=""
-                    className="w-full py-3 px-3 bg-[#FFFFFF] border-2 border-[#1A1A1A] font-bold uppercase shadow-[2px_2px_0px_#1A1A1A] text-xs font-mono text-[#1A1A1A]"
+                    className="w-full py-3 px-3 bg-[#FFFFFF] border border-[#e0e0e0] font-bold uppercase text-xs font-mono text-[#1d1d1f]"
                   >
                     <option value="" disabled>
                       Load Sample Preset Reel...
@@ -286,7 +286,7 @@ export default function ProjectModal({
                       </option>
                     ))}
                   </select>
-                  <p className="text-[10px] text-[#1A1A1A]/60 mt-1 text-center">
+                  <p className="text-[10px] text-[#1d1d1f]/60 mt-1 text-center">
                     1-Click sample footage
                   </p>
                 </div>
@@ -296,21 +296,21 @@ export default function ProjectModal({
               {/* Title & Specs */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[#1A1A1A]/70 mb-1">Project Title</label>
+                  <label className="block text-[#1d1d1f]/70 mb-1">Project Title</label>
                   <input
                     type="text"
                     value={editForm.title ?? project.title}
                     onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#1A1A1A] text-[#1A1A1A]"
+                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#e0e0e0] text-[#1d1d1f]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#1A1A1A]/70 mb-1">Format</label>
+                  <label className="block text-[#1d1d1f]/70 mb-1">Format</label>
                   <select
                     value={editForm.aspectRatio ?? project.aspectRatio}
                     onChange={(e) => setEditForm({ ...editForm, aspectRatio: e.target.value as any })}
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#1A1A1A] text-[#1A1A1A]"
+                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#e0e0e0] text-[#1d1d1f]"
                   >
                     <option value="9:16">9:16 Vertical Reel</option>
                     <option value="16:9">16:9 Widescreen</option>
@@ -319,13 +319,13 @@ export default function ProjectModal({
                 </div>
 
                 <div>
-                  <label className="block text-[#1A1A1A]/70 mb-1">Duration</label>
+                  <label className="block text-[#1d1d1f]/70 mb-1">Duration</label>
                   <input
                     type="text"
                     value={editForm.duration ?? project.duration}
                     onChange={(e) => setEditForm({ ...editForm, duration: e.target.value })}
                     placeholder="00:30"
-                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#1A1A1A] text-[#1A1A1A]"
+                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#e0e0e0] text-[#1d1d1f]"
                   />
                 </div>
               </div>
@@ -335,7 +335,7 @@ export default function ProjectModal({
                 <button
                   type="button"
                   onClick={() => setEditMode(false)}
-                  className="px-4 py-2 bg-transparent text-[#1A1A1A] border border-[#1A1A1A] font-bold uppercase text-xs hover:bg-[#E5E5E5] transition-colors"
+                  className="px-4 py-2 bg-transparent text-[#1d1d1f] border border-[#e0e0e0] font-bold uppercase text-xs hover:bg-[#E5E5E5] transition-colors"
                 >
                   Cancel
                 </button>
@@ -343,7 +343,7 @@ export default function ProjectModal({
                   type="button"
                   onClick={handleEditSave}
                   disabled={isUploading}
-                  className="px-6 py-2.5 bg-[#1A1A1A] text-[#F2F2F2] border-2 border-[#1A1A1A] font-bold text-xs uppercase hover:bg-transparent hover:text-[#1A1A1A] transition-colors shadow-[2px_2px_0px_#1A1A1A] flex items-center gap-1.5"
+                  className="px-6 py-2.5 bg-[#1d1d1f] text-[#ffffff] border border-[#e0e0e0] font-bold text-xs uppercase hover:bg-transparent hover:text-[#1d1d1f] transition-colors flex items-center gap-1.5"
                 >
                   {isUploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                   <span>Save All Changes</span>
@@ -358,28 +358,28 @@ export default function ProjectModal({
             const isVertical = currentForm.aspectRatio === '9:16';
 
             return (
-              <div className="w-full flex flex-col items-center justify-center p-3 sm:p-5 bg-[#EBEBEB] border-2 border-[#1A1A1A] mb-6 shadow-inner">
+              <div className="w-full flex flex-col items-center justify-center p-3 sm:p-5 bg-[#EBEBEB] border border-[#e0e0e0] mb-6 shadow-inner">
                 {/* Ratio Header & Quick Toggle Bar */}
                 <div className={`w-full flex items-center justify-between mb-3 px-1 text-xs font-mono font-bold ${
                   isVertical ? 'max-w-[360px]' : 'w-full'
                 }`}>
                   <div className="flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${isVertical ? 'bg-amber-500 animate-pulse' : 'bg-blue-500'}`} />
-                    <span className="text-[#1A1A1A] uppercase tracking-wider text-[11px]">
+                    <span className="text-[#1d1d1f] uppercase tracking-wider text-[11px]">
                       {isVertical ? '9:16 Vertical Reel Player' : '16:9 Widescreen Cinema Player'}
                     </span>
                   </div>
 
                   {/* Ratio Switcher */}
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] text-[#1A1A1A]/50 uppercase mr-1 hidden sm:inline">Ratio:</span>
+                    <span className="text-[10px] text-[#1d1d1f]/50 uppercase mr-1 hidden sm:inline">Ratio:</span>
                     <button
                       type="button"
                       onClick={() => setEditForm((prev) => ({ ...prev, aspectRatio: '9:16' }))}
-                      className={`px-2 py-0.5 text-[10px] font-mono uppercase font-bold border border-[#1A1A1A] transition-colors ${
+                      className={`px-2 py-0.5 text-[10px] font-mono uppercase font-bold border border-[#e0e0e0] transition-colors ${
                         isVertical
-                          ? 'bg-[#EAB308] text-black font-extrabold shadow-[2px_2px_0px_#1A1A1A]'
-                          : 'bg-[#FFFFFF] text-[#1A1A1A] hover:bg-[#D5D5D5]'
+                          ? 'bg-[#EAB308] text-black font-extrabold'
+                          : 'bg-[#FFFFFF] text-[#1d1d1f] hover:bg-[#D5D5D5]'
                       }`}
                     >
                       9:16 REEL
@@ -387,10 +387,10 @@ export default function ProjectModal({
                     <button
                       type="button"
                       onClick={() => setEditForm((prev) => ({ ...prev, aspectRatio: '16:9' }))}
-                      className={`px-2 py-0.5 text-[10px] font-mono uppercase font-bold border border-[#1A1A1A] transition-colors ${
+                      className={`px-2 py-0.5 text-[10px] font-mono uppercase font-bold border border-[#e0e0e0] transition-colors ${
                         !isVertical
-                          ? 'bg-[#1A1A1A] text-[#F2F2F2] font-extrabold shadow-[2px_2px_0px_#1A1A1A]'
-                          : 'bg-[#FFFFFF] text-[#1A1A1A] hover:bg-[#D5D5D5]'
+                          ? 'bg-[#1d1d1f] text-[#ffffff] font-extrabold'
+                          : 'bg-[#FFFFFF] text-[#1d1d1f] hover:bg-[#D5D5D5]'
                       }`}
                     >
                       16:9 WIDE
@@ -400,7 +400,7 @@ export default function ProjectModal({
 
                 {/* Exact Aspect Ratio Player Box */}
                 <div
-                  className={`relative overflow-hidden bg-[#0A0A0A] border-2 border-[#1A1A1A] shadow-[8px_8px_0px_#1A1A1A] flex items-center justify-center ${
+                  className={`relative overflow-hidden bg-[#000000] border border-[#e0e0e0] flex items-center justify-center ${
                     isVertical
                       ? 'w-full max-w-[360px] aspect-[9/16] max-h-[72vh]'
                       : 'w-full aspect-[16/9] max-h-[68vh]'
@@ -448,7 +448,7 @@ export default function ProjectModal({
                           className={`w-full h-full ${isVertical ? 'object-cover' : 'object-contain'}`}
                         />
                         {/* Floating Audio Status Pill */}
-                        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between p-2 bg-[#1A1A1A]/90 backdrop-blur-sm border border-[#F2F2F2]/30 text-[#F2F2F2] text-xs font-mono pointer-events-auto">
+                        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between p-2 bg-[#1d1d1f]/90 backdrop-blur-sm border border-[#ffffff]/30 text-[#ffffff] text-xs font-mono pointer-events-auto">
                           <button
                             onClick={() => setIsMuted(!isMuted)}
                             className="p-1 hover:opacity-75 flex items-center gap-1.5"
@@ -470,17 +470,17 @@ export default function ProjectModal({
                       </div>
                     )
                   ) : (
-                    <div className="relative w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#1A1A1A] text-[#F2F2F2]">
-                      <Film className="w-12 h-12 text-[#F2F2F2]/60 mb-3" />
+                    <div className="relative w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#1d1d1f] text-[#ffffff]">
+                      <Film className="w-12 h-12 text-[#ffffff]/60 mb-3" />
                       <h4 className="text-xl font-bold uppercase tracking-tight mb-1">
                         {project.title}
                       </h4>
-                      <p className="text-xs text-[#F2F2F2]/60 max-w-sm mb-4 font-mono">
+                      <p className="text-xs text-[#ffffff]/60 max-w-sm mb-4 font-mono">
                         No video attached yet. Click below to upload a video file or pick a preset reel.
                       </p>
                       <button
                         onClick={() => setEditMode(true)}
-                        className="px-5 py-2.5 bg-[#F2F2F2] text-[#1A1A1A] font-mono text-xs uppercase font-bold border border-[#F2F2F2] hover:bg-transparent hover:text-[#F2F2F2] transition-colors"
+                        className="px-5 py-2.5 bg-[#ffffff] text-[#1d1d1f] font-mono text-xs uppercase font-bold border border-[#ffffff] hover:bg-transparent hover:text-[#ffffff] transition-colors"
                       >
                         Attach Video File Now
                       </button>
@@ -494,10 +494,10 @@ export default function ProjectModal({
           {/* Project Details Below Video */}
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-8">
-              <h3 className="text-2xl font-black uppercase tracking-tight text-[#1A1A1A] mb-2">
+              <h3 className="text-2xl font-semibold uppercase tracking-tight text-[#1d1d1f] mb-2">
                 {currentForm.title}
               </h3>
-              <p className="font-sans text-xs sm:text-sm text-[#1A1A1A]/80 leading-relaxed font-normal mb-4">
+              <p className="font-sans text-xs sm:text-sm text-[#1d1d1f]/80 leading-relaxed font-normal mb-4">
                 {currentForm.description}
               </p>
 
@@ -506,7 +506,7 @@ export default function ProjectModal({
                 {currentForm.tags?.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 bg-[#F2F2F2] border border-[#1A1A1A] text-[10px] font-mono text-[#1A1A1A]"
+                    className="px-2.5 py-1 bg-[#ffffff] border border-[#e0e0e0] text-[10px] font-mono text-[#1d1d1f]"
                   >
                     #{tag}
                   </span>
@@ -515,7 +515,7 @@ export default function ProjectModal({
             </div>
 
             {/* Post-Production Specs */}
-            <div className="lg:col-span-4 p-4 bg-[#F2F2F2] border-2 border-[#1A1A1A] space-y-3 text-xs font-mono">
+            <div className="lg:col-span-4 p-4 bg-[#ffffff] border border-[#e0e0e0] space-y-3 text-xs font-mono">
               <span className="text-[10px] tracking-widest uppercase block font-bold opacity-60">
                 POST-PRODUCTION SPECS
               </span>
@@ -534,7 +534,7 @@ export default function ProjectModal({
                 </div>
               )}
 
-              <div className="pt-2 border-t border-[#1A1A1A] flex items-center justify-between text-[10px]">
+              <div className="pt-2 border-t border-[#e0e0e0] flex items-center justify-between text-[10px]">
                 <span className="opacity-50">CLIENT / TYPE:</span>
                 <span className="font-bold">{currentForm.client || 'Creative Spec'}</span>
               </div>

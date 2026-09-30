@@ -102,9 +102,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F2F2F2] text-[#1A1A1A] relative selection:bg-[#1A1A1A] selection:text-[#F2F2F2] font-sans">
+    <div className="min-h-screen bg-white text-[#1d1d1f] relative selection:bg-[#0066cc] selection:text-white font-sans">
       {/* Subtle architectural dot grid pattern */}
-      <div className="fixed inset-0 grid-pattern pointer-events-none z-0" />
 
       {/* Custom Desktop Cinematic Cursor */}
       <CustomCursor />
@@ -115,7 +114,6 @@ export default function App() {
           if (isOwner) setIsAssetModalOpen(true);
         }}
         isOwner={isOwner}
-        onOpenOwnerLogin={() => setIsOwnerModalOpen(true)}
       />
 
       {/* 1. Hero Section (Golden hour portrait & oversized typography) */}

@@ -19,7 +19,7 @@ export default function OwnerStatusBar({
   return (
     <aside
       aria-label="Owner Studio Controls"
-      className="fixed bottom-4 left-4 z-40 bg-[#1A1A1A] text-[#F2F2F2] border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#FFFFFF] p-1.5 flex items-center gap-2 font-mono text-[11px] animate-in slide-in-from-bottom-4 duration-300"
+      className="fixed bottom-4 left-4 z-40 bg-[#1d1d1f] text-[#ffffff] border border-[#e0e0e0] p-1.5 flex items-center gap-2 font-mono text-[11px] animate-in slide-in-from-bottom-4 duration-300"
     >
       <div className="flex items-center gap-1.5 px-2 py-1 bg-green-950/80 border border-green-500/40 text-green-400 font-bold uppercase tracking-wider">
         <ShieldCheck className="w-3.5 h-3.5 text-green-400" />
@@ -29,7 +29,7 @@ export default function OwnerStatusBar({
       <button
         type="button"
         onClick={onOpenPostWork}
-        className="px-2.5 py-1 bg-[#F2F2F2] text-[#1A1A1A] hover:bg-white font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
+        className="px-2.5 py-1 bg-[#ffffff] text-[#1d1d1f] hover:bg-white font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
       >
         <Plus className="w-3 h-3" />
         <span>Post Work</span>
@@ -38,7 +38,7 @@ export default function OwnerStatusBar({
       <button
         type="button"
         onClick={onOpenAssetManager}
-        className="px-2.5 py-1 bg-[#2A2A2A] text-[#F2F2F2] hover:bg-[#3A3A3A] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors hidden sm:flex"
+        className="px-2.5 py-1 bg-[#2A2A2A] text-[#ffffff] hover:bg-[#3A3A3A] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors hidden sm:flex"
       >
         <Camera className="w-3 h-3" />
         <span>Photos</span>

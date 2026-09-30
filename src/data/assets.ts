@@ -15,17 +15,17 @@ import { AssetMap } from '../types';
  */
 
 export const DEFAULT_ASSETS: AssetMap = {
-  // Hero: Saksham in white jacket + sunglasses at golden hour overlooking city
-  heroGoldenHour: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop',
+  // Hero: Saksham's portrait (local file, replaceable via owner Asset Manager)
+  heroGoldenHour: '/hero-portrait.jpeg',
   
-  // Who I am / Intro: Saksham in warm cream sweater in studio
-  aboutSweater: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop',
+  // Who I am / Intro: Saksham's portrait (local file, replaceable via owner Asset Manager)
+  aboutSweater: '/about-portrait.jpeg',
   
-  // Experience / Personality: Saksham at podium in navy suit speaking at conference
-  experiencePodium: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=1200&auto=format&fit=crop',
+  // Experience / Personality: Saksham's portrait (local file, replaceable via owner Asset Manager)
+  experiencePodium: '/experience-portrait.jpeg',
   
-  // Creative identity / Behind the edit: Saksham in blazer + black shirt warm portrait
-  identityBlazer: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop',
+  // Creative identity / Behind the edit: Saksham's portrait (local file, replaceable via owner Asset Manager)
+  identityBlazer: '/identity-portrait.jpeg',
   
   // Visual transition / Background: Cinematic city skyline illuminated in red at night
   skylineEvening: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1600&auto=format&fit=crop'

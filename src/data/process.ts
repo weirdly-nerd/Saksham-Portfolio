@@ -11,7 +11,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'DISCOVER',
     shortDesc: 'Understand the idea, footage and objective.',
-    details: 'We begin by reviewing raw clips, the creator’s vision, target audience, and the emotional resonance we want the video to deliver.',
+    details: 'We review raw clips, your idea, target viewer, and what the video needs to make them feel.',
     iconName: 'Compass'
   },
   {
@@ -25,7 +25,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '03',
     title: 'EDIT',
     shortDesc: 'Build the story through cuts, transitions, sound and visuals.',
-    details: 'Sculpting the narrative arc, locking in frame-accurate micro-cuts, inserting speed ramps, and ensuring seamless visual momentum.',
+    details: 'Cutting the story arc, locking micro-cuts, placing speed ramps, keeping motion continuous.',
     iconName: 'Scissors'
   },
   {

@@ -1,0 +1,6 @@
+# Keep heavy originals + secrets out of Vercel deploys.
+# The site serves the compressed -web.mp4 previews + thumbs instead.
+public/reels/*-src.mp4
+.env
+dist
+*.log

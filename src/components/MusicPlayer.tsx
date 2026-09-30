@@ -151,7 +151,7 @@ export default function MusicPlayer() {
         />
       )}
 
-      <div className="flex items-center gap-2.5 px-3 py-1.5 bg-[#FFFFFF] border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] text-[#1A1A1A] transition-all">
+      <div className="flex items-center gap-2.5 px-3 py-1.5 bg-[#FFFFFF] border border-[#e0e0e0] text-[#1d1d1f] transition-all">
         {/* Equalizer Wave / Music Icon */}
         <button
           onClick={togglePlay}
@@ -161,20 +161,20 @@ export default function MusicPlayer() {
         >
           {isPlaying ? (
             <div className="flex items-end gap-[3px] h-3.5 w-4">
-              <span className="w-[2px] bg-[#1A1A1A] animate-[pulse_0.7s_infinite] h-3"></span>
-              <span className="w-[2px] bg-[#1A1A1A] animate-[pulse_1.1s_infinite] h-2"></span>
-              <span className="w-[2px] bg-[#1A1A1A] animate-[pulse_0.9s_infinite] h-3.5"></span>
-              <span className="w-[2px] bg-[#1A1A1A] animate-[pulse_1.3s_infinite] h-2.5"></span>
+              <span className="w-[2px] bg-[#1d1d1f] animate-[pulse_0.7s_infinite] h-3"></span>
+              <span className="w-[2px] bg-[#1d1d1f] animate-[pulse_1.1s_infinite] h-2"></span>
+              <span className="w-[2px] bg-[#1d1d1f] animate-[pulse_0.9s_infinite] h-3.5"></span>
+              <span className="w-[2px] bg-[#1d1d1f] animate-[pulse_1.3s_infinite] h-2.5"></span>
             </div>
           ) : (
-            <Music className="w-3.5 h-3.5 text-[#1A1A1A]" />
+            <Music className="w-3.5 h-3.5 text-[#1d1d1f]" />
           )}
 
           <div className="text-left leading-none">
             <span className="block text-[8px] tracking-wider opacity-60 font-mono uppercase font-bold">
               {isPlaying ? 'NOW PLAYING' : 'MOOD AUDIO'}
             </span>
-            <span className="block text-[11px] font-mono font-bold text-[#1A1A1A] truncate max-w-[120px] sm:max-w-[150px]">
+            <span className="block text-[11px] font-mono font-bold text-[#1d1d1f] truncate max-w-[120px] sm:max-w-[150px]">
               {uploadedFileName || 'Styles — Summer Vibe'}
             </span>
           </div>
@@ -185,7 +185,7 @@ export default function MusicPlayer() {
           onClick={togglePlay}
           id="music-toggle-action-btn"
           aria-label={isPlaying ? 'Pause' : 'Play'}
-          className="p-1 text-[#1A1A1A] hover:opacity-60 transition-opacity"
+          className="p-1 text-[#1d1d1f] hover:opacity-60 transition-opacity"
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
         </button>
@@ -195,7 +195,7 @@ export default function MusicPlayer() {
           onClick={() => setIsMuted(!isMuted)}
           id="music-mute-button"
           aria-label={isMuted ? 'Unmute' : 'Mute'}
-          className="p-1 text-[#1A1A1A] hover:opacity-60 transition-opacity"
+          className="p-1 text-[#1d1d1f] hover:opacity-60 transition-opacity"
         >
           {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-600" /> : <Volume2 className="w-3.5 h-3.5" />}
         </button>
@@ -213,7 +213,7 @@ export default function MusicPlayer() {
               if (isMuted) setIsMuted(false);
             }}
             aria-label="Volume"
-            className="w-full h-1 bg-[#E0E0E0] appearance-none cursor-pointer accent-[#1A1A1A]"
+            className="w-full h-1 bg-[#f5f5f7] appearance-none cursor-pointer accent-[#0066cc]"
           />
         </div>
 
@@ -222,7 +222,7 @@ export default function MusicPlayer() {
           onClick={() => setShowSettings(!showSettings)}
           id="music-settings-toggle"
           aria-label="Audio settings"
-          className="p-1 text-[#1A1A1A]/60 hover:text-[#1A1A1A] transition-colors"
+          className="p-1 text-[#1d1d1f]/60 hover:text-[#1d1d1f] transition-colors"
         >
           <Sliders className="w-3 h-3" />
         </button>
@@ -230,24 +230,24 @@ export default function MusicPlayer() {
 
       {/* Audio Customization Popover */}
       {showSettings && (
-        <div className="absolute right-0 top-full mt-2 w-72 p-4 bg-[#FFFFFF] border-2 border-[#1A1A1A] shadow-[8px_8px_0px_#1A1A1A] text-left text-xs z-50 text-[#1A1A1A]">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#1A1A1A]">
+        <div className="absolute right-0 top-full mt-2 w-72 p-4 bg-[#FFFFFF] border border-[#e0e0e0] text-left text-xs z-50 text-[#1d1d1f]">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e0e0e0]">
             <span className="font-mono font-bold tracking-wider text-[10px] uppercase">
               Audio Atmosphere Settings
             </span>
             <button
               onClick={() => setShowSettings(false)}
-              className="text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+              className="text-[#1d1d1f]/50 hover:text-[#1d1d1f]"
             >
               ✕
             </button>
           </div>
 
-          <p className="text-[#1A1A1A]/70 text-[11px] mb-3 leading-relaxed font-sans">
+          <p className="text-[#1d1d1f]/70 text-[11px] mb-3 leading-relaxed font-sans">
             Inspired by warm summer cinematic vibes. Currently running procedural warm synth chords. You can drop in any local audio file:
           </p>
 
-          <label className="flex items-center justify-center gap-2 p-2 border-2 border-dashed border-[#1A1A1A] bg-[#F2F2F2] hover:bg-[#E5E5E5] cursor-pointer text-[#1A1A1A] text-[11px] font-mono font-bold transition-colors mb-2">
+          <label className="flex items-center justify-center gap-2 p-2 border border-dashed border-[#e0e0e0] bg-[#ffffff] hover:bg-[#E5E5E5] cursor-pointer text-[#1d1d1f] text-[11px] font-mono font-bold transition-colors mb-2">
             <Upload className="w-3.5 h-3.5" />
             <span>{uploadedFileName ? 'Change Audio File' : 'Upload Your Audio File'}</span>
             <input
@@ -259,13 +259,13 @@ export default function MusicPlayer() {
           </label>
 
           {uploadedFileName && (
-            <div className="flex items-center gap-1.5 text-[10px] text-[#1A1A1A] mb-2 font-mono font-bold">
+            <div className="flex items-center gap-1.5 text-[10px] text-[#1d1d1f] mb-2 font-mono font-bold">
               <Check className="w-3 h-3 text-green-600" />
               <span className="truncate">{uploadedFileName}</span>
             </div>
           )}
 
-          <div className="text-[10px] text-[#1A1A1A]/50 mt-1 font-mono">
+          <div className="text-[10px] text-[#1d1d1f]/50 mt-1 font-mono">
             *Audio requires user click to satisfy browser autoplay security.
           </div>
         </div>

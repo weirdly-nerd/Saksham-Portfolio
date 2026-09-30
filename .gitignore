@@ -6,3 +6,10 @@ coverage/
 *.log
 .env*
 !.env.example
+.vercel
+# Heavy originals (site serves compressed -web.mp4 previews)
+public/reels/*-src.mp4
+# Runtime data (seeded from server.ts / Supabase on boot)
+public/uploads/*
+!public/uploads/.gitkeep
+src/data/projects-db.json

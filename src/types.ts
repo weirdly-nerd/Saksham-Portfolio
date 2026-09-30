@@ -46,18 +46,6 @@ export interface ServiceItem {
   bgAccent: string;
 }
 
-export interface PricingTier {
-  id: string;
-  name: string;
-  priceRange: string;
-  badge?: string;
-  tagline: string;
-  idealFor: string;
-  features: string[];
-  ctaLabel: string;
-  isPopular?: boolean;
-}
-
 export interface ContactFormData {
   name: string;
   email: string;

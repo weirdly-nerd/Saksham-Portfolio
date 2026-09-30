@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: saksham-portfolio-server
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/projects
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.3
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        value: https://plcvkqbybqfvljdittxb.supabase.co
+      - key: SUPABASE_STORAGE_BUCKET
+        value: works
+      - key: FRONTEND_URL
+        value: https://saksham-portfolio-xi.vercel.app
+      # Set SUPABASE_ANON_KEY + SUPABASE_SERVICE_ROLE_KEY in Dashboard > Environment
+      # (secrets are not committed to git).

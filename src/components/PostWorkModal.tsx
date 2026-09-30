@@ -216,13 +216,13 @@ export default function PostWorkModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1A1A1A]/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-[#FFFFFF] border-2 border-[#1A1A1A] shadow-[12px_12px_0px_#1A1A1A] overflow-hidden my-auto text-[#1A1A1A]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1d1d1f]/85 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-[#FFFFFF] border border-[#e0e0e0] overflow-hidden my-auto text-[#1d1d1f]">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-[#1A1A1A] bg-[#F2F2F2]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e0e0e0] bg-[#ffffff]">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-[#1A1A1A] text-[#F2F2F2] flex items-center justify-center font-mono text-xs font-bold">
+            <div className="w-8 h-8 bg-[#1d1d1f] text-[#ffffff] flex items-center justify-center font-mono text-xs font-bold">
               <Film className="w-4 h-4" />
             </div>
             <div>
@@ -230,11 +230,11 @@ export default function PostWorkModal({
                 <span className="font-mono text-[10px] tracking-[0.25em] uppercase opacity-60 font-bold">
                   CREATOR STUDIO PIPELINE
                 </span>
-                <span className="px-2 py-0.2 bg-[#1A1A1A] text-[#F2F2F2] font-mono text-[9px] font-bold">
+                <span className="px-2 py-0.2 bg-[#1d1d1f] text-[#ffffff] font-mono text-[9px] font-bold">
                   EASY POST
                 </span>
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#1A1A1A]">
+              <h3 className="text-xl font-semibold uppercase tracking-tight text-[#1d1d1f]">
                 POST NEW WORK &amp; VIDEO
               </h3>
             </div>
@@ -243,7 +243,7 @@ export default function PostWorkModal({
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F2F2F2] transition-colors"
+            className="p-1.5 border border-[#e0e0e0] hover:bg-[#1d1d1f] hover:text-[#ffffff] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -251,21 +251,21 @@ export default function PostWorkModal({
 
         {/* Success Alert Banner */}
         {successMessage && (
-          <div className="p-3 bg-[#1A1A1A] text-[#F2F2F2] text-xs font-mono flex items-center justify-center gap-2 border-b border-[#1A1A1A]">
+          <div className="p-3 bg-[#1d1d1f] text-[#ffffff] text-xs font-mono flex items-center justify-center gap-2 border-b border-[#e0e0e0]">
             <Check className="w-4 h-4 text-green-400" />
             <span className="font-bold tracking-wider uppercase">{successMessage}</span>
           </div>
         )}
 
         {/* Method Selector Tabs */}
-        <div className="flex border-b-2 border-[#1A1A1A] bg-[#EBEBEB]">
+        <div className="flex border-b border-[#e0e0e0] bg-[#EBEBEB]">
           <button
             type="button"
             onClick={() => setActiveTab('upload')}
-            className={`flex-1 py-3 px-4 text-xs font-mono font-bold tracking-wider uppercase flex items-center justify-center gap-2 border-r border-[#1A1A1A] transition-all ${
+            className={`flex-1 py-3 px-4 text-xs font-mono font-bold tracking-wider uppercase flex items-center justify-center gap-2 border-r border-[#e0e0e0] transition-all ${
               activeTab === 'upload'
-                ? 'bg-[#FFFFFF] text-[#1A1A1A] shadow-inner border-b-2 border-b-transparent -mb-[2px]'
-                : 'bg-[#F2F2F2] text-[#1A1A1A]/70 hover:bg-[#E0E0E0]'
+                ? 'bg-[#FFFFFF] text-[#1d1d1f] shadow-inner border-b border-b-transparent -mb-[2px]'
+                : 'bg-[#ffffff] text-[#1d1d1f]/70 hover:bg-[#f5f5f7]'
             }`}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -277,8 +277,8 @@ export default function PostWorkModal({
             onClick={() => setActiveTab('preset')}
             className={`flex-1 py-3 px-4 text-xs font-mono font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all ${
               activeTab === 'preset'
-                ? 'bg-[#FFFFFF] text-[#1A1A1A] shadow-inner border-b-2 border-b-transparent -mb-[2px]'
-                : 'bg-[#F2F2F2] text-[#1A1A1A]/70 hover:bg-[#E0E0E0]'
+                ? 'bg-[#FFFFFF] text-[#1d1d1f] shadow-inner border-b border-b-transparent -mb-[2px]'
+                : 'bg-[#ffffff] text-[#1d1d1f]/70 hover:bg-[#f5f5f7]'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
@@ -299,7 +299,7 @@ export default function PostWorkModal({
                 
                 {/* Left: Video Dropzone & Live Preview */}
                 <div className="md:col-span-6 flex flex-col gap-4">
-                  <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#1A1A1A]">
+                  <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#1d1d1f]">
                     A. CHOOSE VIDEO OR REEL FILE
                   </span>
 
@@ -314,7 +314,7 @@ export default function PostWorkModal({
                   {videoPreviewUrl ? (
                     <div className="flex justify-center w-full">
                       <div
-                        className={`relative border-2 border-[#1A1A1A] bg-[#0A0A0A] overflow-hidden flex items-center justify-center ${
+                        className={`relative border border-[#e0e0e0] bg-[#000000] overflow-hidden flex items-center justify-center ${
                           aspectRatio === '9:16'
                             ? 'w-full max-w-[240px] aspect-[9/16] max-h-[420px]'
                             : 'w-full aspect-[16/9] max-h-[320px]'
@@ -331,11 +331,11 @@ export default function PostWorkModal({
                         <button
                           type="button"
                           onClick={() => videoInputRef.current?.click()}
-                          className="absolute top-2 right-2 px-2.5 py-1 bg-[#1A1A1A]/90 text-[#F2F2F2] border border-[#F2F2F2]/50 text-[10px] font-mono hover:bg-[#1A1A1A] transition-colors z-10"
+                          className="absolute top-2 right-2 px-2.5 py-1 bg-[#1d1d1f]/90 text-[#ffffff] border border-[#ffffff]/50 text-[10px] font-mono hover:bg-[#1d1d1f] transition-colors z-10"
                         >
                           Change Video
                         </button>
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-[#1A1A1A]/90 text-[#F2F2F2] border border-white/20 text-[9px] font-mono font-bold z-10">
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-[#1d1d1f]/90 text-[#ffffff] border border-white/20 text-[9px] font-mono font-bold z-10">
                           {aspectRatio === '9:16' ? '9:16 REEL PREVIEW' : '16:9 WIDE PREVIEW'}
                         </span>
                       </div>
@@ -343,15 +343,15 @@ export default function PostWorkModal({
                   ) : (
                     <div
                       onClick={() => videoInputRef.current?.click()}
-                      className="border-2 border-dashed border-[#1A1A1A] hover:bg-[#F2F2F2] cursor-pointer p-8 flex flex-col items-center justify-center text-center transition-colors min-h-[220px]"
+                      className="border border-dashed border-[#e0e0e0] hover:bg-[#ffffff] cursor-pointer p-8 flex flex-col items-center justify-center text-center transition-colors min-h-[220px]"
                     >
-                      <div className="w-12 h-12 rounded-full bg-[#1A1A1A] text-[#F2F2F2] flex items-center justify-center mb-3">
+                      <div className="w-12 h-12 rounded-full bg-[#1d1d1f] text-[#ffffff] flex items-center justify-center mb-3">
                         <Upload className="w-5 h-5" />
                       </div>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1d1d1f] mb-1">
                         Click To Select Video / Reel
                       </p>
-                      <p className="font-sans text-[11px] text-[#1A1A1A]/60 max-w-xs leading-normal">
+                      <p className="font-sans text-[11px] text-[#1d1d1f]/60 max-w-xs leading-normal">
                         Supports MP4, MOV, WebM directly from your phone or laptop.
                       </p>
                     </div>
@@ -360,7 +360,7 @@ export default function PostWorkModal({
                   {/* Thumbnail / Cover Selection */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#1A1A1A]">
+                      <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#1d1d1f]">
                         B. COVER PHOTO (OPTIONAL)
                       </span>
                       {thumbPreviewUrl && (
@@ -382,7 +382,7 @@ export default function PostWorkModal({
                       <button
                         type="button"
                         onClick={() => thumbInputRef.current?.click()}
-                        className="flex-1 py-2 px-3 border border-[#1A1A1A] text-xs font-mono uppercase font-bold hover:bg-[#1A1A1A] hover:text-[#F2F2F2] transition-colors flex items-center justify-center gap-2"
+                        className="flex-1 py-2 px-3 border border-[#e0e0e0] text-xs font-mono uppercase font-bold hover:bg-[#1d1d1f] hover:text-[#ffffff] transition-colors flex items-center justify-center gap-2"
                       >
                         <ImageIcon className="w-3.5 h-3.5" />
                         <span>{thumbPreviewUrl ? 'Replace Cover Image' : 'Pick Cover Image'}</span>
@@ -391,7 +391,7 @@ export default function PostWorkModal({
                         <img
                           src={thumbPreviewUrl}
                           alt="Cover preview"
-                          className="w-12 h-12 object-cover border border-[#1A1A1A]"
+                          className="w-12 h-12 object-cover border border-[#e0e0e0]"
                         />
                       )}
                     </div>
@@ -401,12 +401,12 @@ export default function PostWorkModal({
 
                 {/* Right: Project Information Fields */}
                 <div className="md:col-span-6 space-y-4">
-                  <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#1A1A1A]">
+                  <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#1d1d1f]">
                     C. PROJECT SPECIFICATIONS
                   </span>
 
                   <div>
-                    <label className="block text-[11px] font-mono font-bold uppercase text-[#1A1A1A]/80 mb-1">
+                    <label className="block text-[11px] font-mono font-bold uppercase text-[#1d1d1f]/80 mb-1">
                       Project Title
                     </label>
                     <input
@@ -414,20 +414,20 @@ export default function PostWorkModal({
                       required
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#1A1A1A] text-xs font-mono text-[#1A1A1A] focus:outline-none focus:ring-1 focus:ring-[#1A1A1A]"
+                      className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#e0e0e0] text-xs font-mono text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3]"
                       placeholder="e.g. PROJECT 07 — GOLDEN HOUR REEL"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1A1A1A]/80 mb-1">
+                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1d1d1f]/80 mb-1">
                         Category
                       </label>
                       <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value as any)}
-                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#1A1A1A] text-xs font-mono text-[#1A1A1A] focus:outline-none"
+                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#e0e0e0] text-xs font-mono text-[#1d1d1f] focus:outline-none"
                       >
                         <option value="REELS">REELS (Vertical)</option>
                         <option value="FILMMAKING">FILMMAKING</option>
@@ -438,13 +438,13 @@ export default function PostWorkModal({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1A1A1A]/80 mb-1">
+                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1d1d1f]/80 mb-1">
                         Format / Aspect
                       </label>
                       <select
                         value={aspectRatio}
                         onChange={(e) => setAspectRatio(e.target.value as any)}
-                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#1A1A1A] text-xs font-mono text-[#1A1A1A] focus:outline-none"
+                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#e0e0e0] text-xs font-mono text-[#1d1d1f] focus:outline-none"
                       >
                         <option value="9:16">9:16 (Vertical Reel)</option>
                         <option value="16:9">16:9 (Cinematic Widescreen)</option>
@@ -454,7 +454,7 @@ export default function PostWorkModal({
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1A1A1A]/80 mb-1">
+                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1d1d1f]/80 mb-1">
                         Duration
                       </label>
                       <input
@@ -462,12 +462,12 @@ export default function PostWorkModal({
                         value={duration}
                         onChange={(e) => setDuration(e.target.value)}
                         placeholder="00:30"
-                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#1A1A1A] text-xs font-mono text-[#1A1A1A]"
+                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#e0e0e0] text-xs font-mono text-[#1d1d1f]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1A1A1A]/80 mb-1">
+                      <label className="block text-[11px] font-mono font-bold uppercase text-[#1d1d1f]/80 mb-1">
                         Client / Handle
                       </label>
                       <input
@@ -475,13 +475,13 @@ export default function PostWorkModal({
                         value={client}
                         onChange={(e) => setClient(e.target.value)}
                         placeholder="@cinemawithsakshamm"
-                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#1A1A1A] text-xs font-mono text-[#1A1A1A]"
+                        className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#e0e0e0] text-xs font-mono text-[#1d1d1f]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono font-bold uppercase text-[#1A1A1A]/80 mb-1">
+                    <label className="block text-[11px] font-mono font-bold uppercase text-[#1d1d1f]/80 mb-1">
                       Creative Description
                     </label>
                     <textarea
@@ -489,12 +489,12 @@ export default function PostWorkModal({
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Brief note about the edit, visual pacing, color grading..."
-                      className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#1A1A1A] text-xs font-sans text-[#1A1A1A]"
+                      className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#e0e0e0] text-xs font-sans text-[#1d1d1f]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono font-bold uppercase text-[#1A1A1A]/80 mb-1">
+                    <label className="block text-[11px] font-mono font-bold uppercase text-[#1d1d1f]/80 mb-1">
                       Tags (Comma separated)
                     </label>
                     <input
@@ -502,7 +502,7 @@ export default function PostWorkModal({
                       value={tagsInput}
                       onChange={(e) => setTagsInput(e.target.value)}
                       placeholder="Reel, Speed Ramp, Color Grade"
-                      className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#1A1A1A] text-xs font-mono text-[#1A1A1A]"
+                      className="w-full px-3 py-2 bg-[#F9F9F9] border border-[#e0e0e0] text-xs font-mono text-[#1d1d1f]"
                     />
                   </div>
 
@@ -512,17 +512,17 @@ export default function PostWorkModal({
 
               {/* Upload Progress Bar if submitting */}
               {isSubmitting && (
-                <div className="p-4 bg-[#F2F2F2] border-2 border-[#1A1A1A] space-y-2 font-mono">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#1A1A1A]">
+                <div className="p-4 bg-[#ffffff] border border-[#e0e0e0] space-y-2 font-mono">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#1d1d1f]">
                     <span className="flex items-center gap-2">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1A1A1A]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1d1d1f]" />
                       <span>{uploadPhase || 'Fast uploading to server...'}</span>
                     </span>
                     <span>{uploadProgress}%</span>
                   </div>
-                  <div className="w-full h-2.5 bg-[#E0E0E0] border border-[#1A1A1A] overflow-hidden">
+                  <div className="w-full h-2.5 bg-[#f5f5f7] border border-[#e0e0e0] overflow-hidden">
                     <div
-                      className="h-full bg-[#1A1A1A] transition-all duration-150"
+                      className="h-full bg-[#1d1d1f] transition-all duration-150"
                       style={{ width: `${Math.max(5, uploadProgress)}%` }}
                     />
                   </div>
@@ -530,15 +530,15 @@ export default function PostWorkModal({
               )}
 
               {/* Bottom Action Button */}
-              <div className="pt-4 border-t-2 border-[#1A1A1A] flex items-center justify-between">
-                <span className="font-mono text-[11px] text-[#1A1A1A]/60">
+              <div className="pt-4 border-t border-[#e0e0e0] flex items-center justify-between">
+                <span className="font-mono text-[11px] text-[#1d1d1f]/60">
                   {selectedVideoFile ? `File: ${selectedVideoFile.name}` : 'Ready to post directly'}
                 </span>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-3 bg-[#1A1A1A] text-[#F2F2F2] border-2 border-[#1A1A1A] font-mono text-xs font-bold uppercase tracking-wider hover:bg-transparent hover:text-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] transition-all flex items-center gap-2 disabled:opacity-50"
+                  className="px-6 py-3 bg-[#1d1d1f] text-[#ffffff] border border-[#e0e0e0] font-mono text-xs font-bold uppercase tracking-wider hover:bg-transparent hover:text-[#1d1d1f] transition-all flex items-center gap-2 disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
@@ -562,8 +562,8 @@ export default function PostWorkModal({
           {/* ======================================================== */}
           {activeTab === 'preset' && (
             <div className="space-y-4">
-              <div className="p-3 bg-[#F2F2F2] border border-[#1A1A1A] text-xs font-mono text-[#1A1A1A]/80">
-                <span className="font-bold text-[#1A1A1A]">Instant Mode: </span>
+              <div className="p-3 bg-[#ffffff] border border-[#e0e0e0] text-xs font-mono text-[#1d1d1f]/80">
+                <span className="font-bold text-[#1d1d1f]">Instant Mode: </span>
                 Click any reel preset below to instantly post working footage, complete with thumbnail, audio sync notes, and specs.
               </div>
 
@@ -571,10 +571,10 @@ export default function PostWorkModal({
                 {SAMPLE_REEL_PRESETS.map((preset) => (
                   <div
                     key={preset.id}
-                    className="border-2 border-[#1A1A1A] bg-[#FFFFFF] shadow-[4px_4px_0px_#1A1A1A] flex flex-col justify-between overflow-hidden group"
+                    className="border border-[#e0e0e0] bg-[#FFFFFF] flex flex-col justify-between overflow-hidden group"
                   >
                     <div
-                      className={`relative bg-[#0A0A0A] overflow-hidden ${
+                      className={`relative bg-[#000000] overflow-hidden ${
                         preset.aspectRatio === '9:16' ? 'aspect-[9/16]' : 'aspect-[16/9]'
                       }`}
                     >
@@ -583,20 +583,20 @@ export default function PostWorkModal({
                         alt={preset.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#1A1A1A] text-[#F2F2F2] font-mono text-[9px] font-bold border border-white/20">
+                      <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#1d1d1f] text-[#ffffff] font-mono text-[9px] font-bold border border-white/20">
                         {preset.aspectRatio === '9:16' ? '9:16 REEL' : '16:9 WIDE'}
                       </div>
-                      <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-[#1A1A1A]/90 text-[#F2F2F2] font-mono text-[9px] border border-white/20">
+                      <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-[#1d1d1f]/90 text-[#ffffff] font-mono text-[9px] border border-white/20">
                         {preset.duration}
                       </div>
                     </div>
 
                     <div className="p-4 flex-1 flex flex-col justify-between">
                       <div>
-                        <h4 className="font-mono text-xs font-bold uppercase tracking-tight text-[#1A1A1A] mb-1">
+                        <h4 className="font-mono text-xs font-bold uppercase tracking-tight text-[#1d1d1f] mb-1">
                           {preset.name}
                         </h4>
-                        <p className="font-sans text-[11px] text-[#1A1A1A]/70 line-clamp-2 mb-3">
+                        <p className="font-sans text-[11px] text-[#1d1d1f]/70 line-clamp-2 mb-3">
                           {preset.description}
                         </p>
                       </div>
@@ -604,7 +604,7 @@ export default function PostWorkModal({
                       <button
                         type="button"
                         onClick={() => handleSelectPreset(preset)}
-                        className="w-full py-2 bg-[#1A1A1A] text-[#F2F2F2] hover:bg-transparent hover:text-[#1A1A1A] border border-[#1A1A1A] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+                        className="w-full py-2 bg-[#1d1d1f] text-[#ffffff] hover:bg-transparent hover:text-[#1d1d1f] border border-[#e0e0e0] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                         <span>Post This Reel (1-Click)</span>

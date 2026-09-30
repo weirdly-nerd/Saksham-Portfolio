@@ -16,14 +16,13 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="relative w-full py-24 sm:py-32 bg-[#F2F2F2] text-[#1A1A1A] overflow-hidden border-t-2 border-[#1A1A1A] gsap-section-reveal"
+      className="relative w-full py-24 sm:py-32 bg-[#ffffff] text-[#1d1d1f] overflow-hidden border-t border-[#e0e0e0] gsap-section-reveal"
     >
-      <div className="absolute inset-0 grid-pattern pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-6 border-b-2 border-[#1A1A1A]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-6 border-b border-[#e0e0e0]">
           <div>
             <div className="flex items-center gap-3 mb-2">
               <span className="font-mono text-xs tracking-[0.3em] uppercase opacity-50 font-bold">
@@ -32,18 +31,18 @@ export default function Process() {
               <span className="font-mono text-xs opacity-40">[SYSTEM PROTOCOL]</span>
             </div>
 
-            <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#1A1A1A] leading-[0.9]">
+            <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tighter text-[#1d1d1f] leading-[0.9]">
               <span className="block uppercase">
                 HOW I
               </span>
-              <span className="font-serif-display italic block font-light text-[#1A1A1A]/80">
+              <span className="font-serif-display italic block font-light text-[#1d1d1f]/80">
                 WORK
               </span>
             </h2>
           </div>
 
           <div className="max-w-md">
-            <p className="font-sans text-xs sm:text-sm text-[#1A1A1A]/70 font-normal leading-relaxed">
+            <p className="font-sans text-xs sm:text-sm text-[#1d1d1f]/70 font-normal leading-relaxed">
               A structured 5-stage post-production pipeline built for precision, rapid review loops, and high-retention cinematic results.
             </p>
           </div>
@@ -57,10 +56,10 @@ export default function Process() {
               <div
                 key={step.number}
                 onClick={() => setActiveStep(idx)}
-                className={`relative z-10 flex flex-col cursor-pointer transition-all duration-200 p-5 border-2 border-[#1A1A1A] ${
+                className={`relative z-10 flex flex-col cursor-pointer transition-all duration-200 p-5 border border-[#e0e0e0] ${
                   isSelected
-                    ? 'bg-[#1A1A1A] text-[#F2F2F2] shadow-[6px_6px_0px_#1A1A1A] -translate-y-1'
-                    : 'bg-[#FFFFFF] text-[#1A1A1A] hover:bg-[#E5E5E5] shadow-[3px_3px_0px_#1A1A1A]'
+                    ? 'bg-[#1d1d1f] text-[#ffffff] -translate-y-1'
+                    : 'bg-[#FFFFFF] text-[#1d1d1f] hover:bg-[#E5E5E5]'
                 }`}
               >
                 {/* Step Circle & Number */}
@@ -68,13 +67,13 @@ export default function Process() {
                   <div
                     className={`w-9 h-9 flex items-center justify-center border ${
                       isSelected
-                        ? 'bg-[#F2F2F2] text-[#1A1A1A] border-[#F2F2F2]'
-                        : 'bg-[#1A1A1A] text-[#F2F2F2] border-[#1A1A1A]'
+                        ? 'bg-[#ffffff] text-[#1d1d1f] border-[#ffffff]'
+                        : 'bg-[#1d1d1f] text-[#ffffff] border-[#e0e0e0]'
                     }`}
                   >
                     {ICON_MAP[step.iconName] || <Film className="w-4 h-4" />}
                   </div>
-                  <span className={`font-mono text-xs font-bold tracking-widest ${isSelected ? 'text-[#F2F2F2]/60' : 'opacity-40'}`}>
+                  <span className={`font-mono text-xs font-bold tracking-widest ${isSelected ? 'text-[#ffffff]/60' : 'opacity-40'}`}>
                     {step.number}
                   </span>
                 </div>
@@ -83,12 +82,12 @@ export default function Process() {
                   {step.title}
                 </h3>
 
-                <p className={`text-xs font-serif-display italic mb-3 ${isSelected ? 'text-[#F2F2F2]/80' : 'text-[#1A1A1A]/70'}`}>
+                <p className={`text-xs font-serif-display italic mb-3 ${isSelected ? 'text-[#ffffff]/80' : 'text-[#1d1d1f]/70'}`}>
                   {step.shortDesc}
                 </p>
 
                 <div className={`mt-auto pt-3 border-t flex items-center justify-between text-[10px] font-mono font-bold ${
-                  isSelected ? 'border-[#F2F2F2]/30 text-[#F2F2F2]' : 'border-[#1A1A1A]/20 text-[#1A1A1A]'
+                  isSelected ? 'border-[#ffffff]/30 text-[#ffffff]' : 'border-[#e0e0e0]/20 text-[#1d1d1f]'
                 }`}>
                   <span>{isSelected ? 'ACTIVE' : 'EXPLORE'}</span>
                   <ArrowRight className="w-3 h-3" />
@@ -99,24 +98,24 @@ export default function Process() {
         </div>
 
         {/* Active Step Deep-Dive Highlight (Desktop) */}
-        <div className="hidden lg:block p-8 bg-[#FFFFFF] border-2 border-[#1A1A1A] shadow-[8px_8px_0px_#1A1A1A]">
+        <div className="hidden lg:block p-8 bg-[#FFFFFF] border border-[#e0e0e0]">
           <div className="grid grid-cols-12 gap-8 items-center">
-            <div className="col-span-4 border-r-2 border-[#1A1A1A] pr-6">
+            <div className="col-span-4 border-r border-[#e0e0e0] pr-6">
               <span className="font-mono text-xs tracking-widest uppercase font-bold block mb-1 opacity-50">
                 STAGE {PROCESS_STEPS[activeStep].number} IN DETAIL
               </span>
-              <h4 className="text-3xl font-black uppercase tracking-tight text-[#1A1A1A] mb-2">
+              <h4 className="text-3xl font-semibold uppercase tracking-tight text-[#1d1d1f] mb-2">
                 {PROCESS_STEPS[activeStep].title}
               </h4>
-              <p className="font-serif-display italic text-base text-[#1A1A1A]/70">
+              <p className="font-serif-display italic text-base text-[#1d1d1f]/70">
                 {PROCESS_STEPS[activeStep].shortDesc}
               </p>
             </div>
             <div className="col-span-8">
-              <p className="font-sans text-sm sm:text-base text-[#1A1A1A]/80 leading-relaxed font-normal">
+              <p className="font-sans text-sm sm:text-base text-[#1d1d1f]/80 leading-relaxed font-normal">
                 {PROCESS_STEPS[activeStep].details}
               </p>
-              <div className="mt-5 pt-4 border-t border-[#1A1A1A] flex items-center gap-6 text-xs font-mono font-bold text-[#1A1A1A]">
+              <div className="mt-5 pt-4 border-t border-[#e0e0e0] flex items-center gap-6 text-xs font-mono font-bold text-[#1d1d1f]">
                 <span>TURNOVER: RAPID</span>
                 <span className="opacity-30">/</span>
                 <span>COMMUNICATION: DIRECT &amp; CLEAR</span>
@@ -132,27 +131,27 @@ export default function Process() {
           {PROCESS_STEPS.map((step) => (
             <div
               key={step.number}
-              className="p-6 bg-[#FFFFFF] border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] flex flex-col gap-3"
+              className="p-6 bg-[#FFFFFF] border border-[#e0e0e0] flex flex-col gap-3"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-[#1A1A1A] text-[#F2F2F2] flex items-center justify-center">
+                  <div className="w-9 h-9 bg-[#1d1d1f] text-[#ffffff] flex items-center justify-center">
                     {ICON_MAP[step.iconName] || <Film className="w-4 h-4" />}
                   </div>
-                  <h3 className="text-xl font-bold uppercase tracking-tight text-[#1A1A1A]">
+                  <h3 className="text-xl font-bold uppercase tracking-tight text-[#1d1d1f]">
                     {step.title}
                   </h3>
                 </div>
-                <span className="font-mono text-xs font-bold text-[#1A1A1A]">
+                <span className="font-mono text-xs font-bold text-[#1d1d1f]">
                   {step.number}
                 </span>
               </div>
 
-              <p className="font-serif-display italic text-xs text-[#1A1A1A]/70">
+              <p className="font-serif-display italic text-xs text-[#1d1d1f]/70">
                 {step.shortDesc}
               </p>
 
-              <p className="font-sans text-xs text-[#1A1A1A]/80 leading-relaxed">
+              <p className="font-sans text-xs text-[#1d1d1f]/80 leading-relaxed">
                 {step.details}
               </p>
             </div>

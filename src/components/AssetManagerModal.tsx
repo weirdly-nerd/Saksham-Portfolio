@@ -107,17 +107,17 @@ export default function AssetManagerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1A1A1A]/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-[#FFFFFF] border-2 border-[#1A1A1A] shadow-[12px_12px_0px_#1A1A1A] overflow-hidden my-auto text-[#1A1A1A]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1d1d1f]/85 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-[#FFFFFF] border border-[#e0e0e0] overflow-hidden my-auto text-[#1d1d1f]">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-[#1A1A1A] bg-[#F2F2F2]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e0e0e0] bg-[#ffffff]">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-[#1A1A1A] text-[#F2F2F2] flex items-center justify-center">
+            <div className="w-8 h-8 bg-[#1d1d1f] text-[#ffffff] flex items-center justify-center">
               <ImageIcon className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight text-[#1A1A1A]">
+              <h3 className="text-lg sm:text-xl font-semibold uppercase tracking-tight text-[#1d1d1f]">
                 PORTFOLIO PHOTOGRAPHS &amp; ASSETS
               </h3>
               <p className="font-mono text-[10px] uppercase tracking-wider opacity-60 font-bold">
@@ -129,7 +129,7 @@ export default function AssetManagerModal({
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F2F2F2] transition-colors"
+            className="p-1.5 border border-[#e0e0e0] hover:bg-[#1d1d1f] hover:text-[#ffffff] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -137,7 +137,7 @@ export default function AssetManagerModal({
 
         {/* Success Alert */}
         {successMsg && (
-          <div className="mx-6 mt-4 p-3 bg-[#1A1A1A] text-[#F2F2F2] text-xs font-mono flex items-center gap-2">
+          <div className="mx-6 mt-4 p-3 bg-[#1d1d1f] text-[#ffffff] text-xs font-mono flex items-center gap-2">
             <Check className="w-4 h-4 text-green-400" />
             <span>{successMsg}</span>
           </div>
@@ -145,7 +145,7 @@ export default function AssetManagerModal({
 
         {/* Content list */}
         <div className="p-6 max-h-[65vh] overflow-y-auto space-y-6">
-          <p className="font-sans text-xs text-[#1A1A1A]/70 leading-relaxed">
+          <p className="font-sans text-xs text-[#1d1d1f]/70 leading-relaxed">
             Saksham, you can replace any photographic slot below with your local photograph directly from your computer or phone. Uploads are stored on your server and immediately reflected across your portfolio.
           </p>
 
@@ -157,11 +157,11 @@ export default function AssetManagerModal({
               return (
                 <div
                   key={slot.key}
-                  className="p-4 bg-[#F2F2F2] border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] grid grid-cols-1 sm:grid-cols-12 gap-4 items-center"
+                  className="p-4 bg-[#ffffff] border border-[#e0e0e0] grid grid-cols-1 sm:grid-cols-12 gap-4 items-center"
                 >
                   {/* Thumbnail preview */}
                   <div className="sm:col-span-3">
-                    <div className="relative aspect-[4/3] overflow-hidden border border-[#1A1A1A] bg-black">
+                    <div className="relative aspect-[4/3] overflow-hidden border border-[#e0e0e0] bg-black">
                       <img
                         src={currentSrc}
                         alt={slot.label}
@@ -177,7 +177,7 @@ export default function AssetManagerModal({
                   {/* Slot Details & Upload */}
                   <div className="sm:col-span-9 space-y-2">
                     <div className="flex items-baseline justify-between">
-                      <h4 className="text-sm font-bold uppercase tracking-tight text-[#1A1A1A]">
+                      <h4 className="text-sm font-bold uppercase tracking-tight text-[#1d1d1f]">
                         {slot.label}
                       </h4>
                       <span className="font-mono text-[10px] opacity-60 font-bold">
@@ -185,12 +185,12 @@ export default function AssetManagerModal({
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-[#1A1A1A]/70 font-sans leading-tight">
+                    <p className="text-[11px] text-[#1d1d1f]/70 font-sans leading-tight">
                       {slot.description}
                     </p>
 
                     <div className="pt-2">
-                      <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#1A1A1A] text-[#F2F2F2] text-xs font-mono font-bold cursor-pointer hover:bg-transparent hover:text-[#1A1A1A] border-2 border-[#1A1A1A] transition-colors shadow-[2px_2px_0px_#1A1A1A]">
+                      <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#1d1d1f] text-[#ffffff] text-xs font-mono font-bold cursor-pointer hover:bg-transparent hover:text-[#1d1d1f] border border-[#e0e0e0] transition-colors">
                         {isSlotUploading ? (
                           <>
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -222,10 +222,10 @@ export default function AssetManagerModal({
         </div>
 
         {/* Footer actions */}
-        <div className="px-6 py-4 border-t-2 border-[#1A1A1A] bg-[#F2F2F2] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 border-t border-[#e0e0e0] bg-[#ffffff] flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={handleResetDefaults}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#1A1A1A]/60 hover:text-red-600 font-bold transition-colors uppercase"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#1d1d1f]/60 hover:text-red-600 font-bold transition-colors uppercase"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Reset Defaults</span>
@@ -234,13 +234,13 @@ export default function AssetManagerModal({
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 border border-[#1A1A1A] text-xs font-mono font-bold uppercase hover:bg-[#E5E5E5]"
+              className="px-4 py-2 border border-[#e0e0e0] text-xs font-mono font-bold uppercase hover:bg-[#E5E5E5]"
             >
               Close
             </button>
             <button
               onClick={handleSaveAll}
-              className="px-5 py-2 bg-[#1A1A1A] text-[#F2F2F2] border-2 border-[#1A1A1A] text-xs font-mono font-bold uppercase tracking-wider hover:bg-transparent hover:text-[#1A1A1A] transition-colors"
+              className="px-5 py-2 bg-[#1d1d1f] text-[#ffffff] border border-[#e0e0e0] text-xs font-mono font-bold uppercase tracking-wider hover:bg-transparent hover:text-[#1d1d1f] transition-colors"
             >
               Save All Changes
             </button>

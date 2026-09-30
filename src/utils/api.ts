@@ -3,6 +3,10 @@ import { INITIAL_PROJECTS } from '../data/projects';
 
 const LOCAL_STORAGE_KEY = 'saksham_custom_projects';
 
+// Production backend host (set VITE_API_URL on Vercel). Empty = same origin.
+const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) || '').replace(/\/$/, '');
+const apiUrl = (p: string) => `${API_BASE}${p}`;
+
 // Helper to get local fallback
 function getLocalProjects(): Project[] {
   try {
@@ -29,7 +33,7 @@ function saveLocalProjects(projects: Project[]) {
  */
 export async function fetchProjects(): Promise<Project[]> {
   try {
-    const res = await fetch('/api/projects');
+    const res = await fetch(apiUrl('/api/projects'));
     if (res.ok) {
       const data = await res.json();
       if (data.success && Array.isArray(data.projects) && data.projects.length > 0) {
@@ -53,7 +57,7 @@ export async function createProject(project: Omit<Project, 'id'> & { id?: string
   };
 
   try {
-    const res = await fetch('/api/projects', {
+    const res = await fetch(apiUrl('/api/projects'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newProject)
@@ -82,7 +86,7 @@ export async function createProject(project: Omit<Project, 'id'> & { id?: string
  */
 export async function updateProject(id: string, updates: Partial<Project>): Promise<Project | null> {
   try {
-    const res = await fetch(`/api/projects/${id}`, {
+    const res = await fetch(apiUrl(`/api/projects/${id}`), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updates)
@@ -118,7 +122,7 @@ export async function updateProject(id: string, updates: Partial<Project>): Prom
  */
 export async function deleteProject(id: string): Promise<boolean> {
   try {
-    const res = await fetch(`/api/projects/${id}`, {
+    const res = await fetch(apiUrl(`/api/projects/${id}`), {
       method: 'DELETE'
     });
     if (res.ok) {
@@ -147,7 +151,7 @@ export function uploadMediaFile(
     formData.append('file', file);
 
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/api/upload');
+    xhr.open('POST', apiUrl('/api/upload'));
 
     if (xhr.upload && onProgress) {
       xhr.upload.onprogress = (event) => {
@@ -212,7 +216,7 @@ export async function resolveVideoLink(url: string): Promise<{
   suggestedCategory?: string;
 }> {
   try {
-    const res = await fetch('/api/resolve-link', {
+    const res = await fetch(apiUrl('/api/resolve-link'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url })

@@ -5,7 +5,7 @@ export const SERVICES: ServiceItem[] = [
     number: '01',
     title: 'VIDEO EDITING',
     tagline: 'Cuts that carry emotion and rhythm.',
-    description: 'Short-form reels, social media videos, cinematic edits and storytelling engineered with frame-accurate timing and dynamic transitions.',
+    description: 'Short-form reels, social videos, cinematic edits and stories cut with frame-accurate timing and clean transitions, so every second earns the next.',
     deliverables: ['Rough cut to final master', 'Rhythm & pacing alignment', 'Micro-cuts & beat sync', 'High-res multi-platform exports'],
     bgAccent: 'rgba(217, 183, 122, 0.15)'
   },
@@ -13,15 +13,15 @@ export const SERVICES: ServiceItem[] = [
     number: '02',
     title: 'CINEMATIC REELS',
     tagline: 'Hook within 2 seconds. Retain until the loop.',
-    description: 'High-retention reels with strong pacing, seamless speed ramping, visual hooks, sound design, and narrative flow tailored for modern Instagram feeds.',
-    deliverables: ['Attention-grabbing intro hooks', 'Kinetic pacing curves', 'Seamless loop creation', 'Optimized 9:16 vertical delivery'],
+    description: 'High-retention reels with tight pacing, speed ramps, visual hooks, sound design, and clear story flow cut for Instagram feeds.',
+    deliverables: ['Attention-grabbing intro hooks', 'Kinetic pacing curves', 'Clean loop creation', 'Optimized 9:16 vertical delivery'],
     bgAccent: 'rgba(185, 130, 59, 0.18)'
   },
   {
     number: '03',
     title: 'FILMMAKING',
     tagline: 'From raw concept to moving story.',
-    description: 'Concept development, visual composition, camera movement guidance, and intentional storytelling that elevates ideas into memorable cinematic moments.',
+    description: 'Concept development, visual composition, camera movement guidance, and clear storytelling that turns raw ideas into finished films.',
     deliverables: ['Concept & visual treatment', 'Shot framing & composition', 'Director vision synthesis', 'Narrative arc execution'],
     bgAccent: 'rgba(217, 183, 122, 0.12)'
   },
@@ -37,7 +37,7 @@ export const SERVICES: ServiceItem[] = [
     number: '05',
     title: 'COLOR GRADING',
     tagline: 'Painting mood and cinematic atmosphere.',
-    description: 'Cinematic color correction, warm golden-hour glow, skin tone preservation, film grain application, and bespoke palette creation for consistent mood.',
+    description: 'Cinematic color correction, warm golden-hour glow, skin tone preservation, film grain application, and bespoke palettes, so the whole video feels like one world.',
     deliverables: ['Rec.709 color correction', 'Cinematic print film LUTs', 'Warm golden-hour grading', 'Consistent cross-clip matching'],
     bgAccent: 'rgba(217, 183, 122, 0.2)'
   },

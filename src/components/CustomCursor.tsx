@@ -54,16 +54,16 @@ export default function CustomCursor() {
       }}
     >
       <div
-        className={`-translate-x-1/2 -translate-y-1/2 border border-[#1A1A1A] flex items-center justify-center transition-all duration-200 ease-out ${
+        className={`-translate-x-1/2 -translate-y-1/2 border border-[#e0e0e0] flex items-center justify-center transition-all duration-200 ease-out ${
           isHovered
             ? cursorText
-              ? 'w-16 h-16 bg-[#1A1A1A] text-[#F2F2F2] scale-100 shadow-[2px_2px_0px_rgba(0,0,0,0.3)]'
-              : 'w-10 h-10 bg-[#1A1A1A]/10 scale-110'
-            : 'w-3.5 h-3.5 bg-[#1A1A1A] scale-100'
+              ? 'w-16 h-16 bg-[#1d1d1f] text-[#ffffff] scale-100'
+              : 'w-10 h-10 bg-[#1d1d1f]/10 scale-110'
+            : 'w-3.5 h-3.5 bg-[#1d1d1f] scale-100'
         }`}
       >
         {cursorText && (
-          <span className="text-[9px] font-mono tracking-widest font-bold uppercase text-[#F2F2F2]">
+          <span className="text-[9px] font-mono tracking-widest font-bold uppercase text-[#ffffff]">
             {cursorText}
           </span>
         )}
