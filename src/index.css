@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-cinematic: 'Cinzel', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'Space Grotesk', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F2F2F2;
+    color: #1A1A1A;
+    overflow-x: hidden;
+  }
+}
+
+/* Typography helper utilities */
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-cinematic {
+  font-family: var(--font-cinematic);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.font-editorial-num {
+  font-family: var(--font-mono);
+}
+
+/* Geometric Balance theme utilities */
+.grid-pattern {
+  background-image: radial-gradient(#1A1A1A 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.06;
+}
+
+.grid-pattern-dense {
+  background-image: radial-gradient(#1A1A1A 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.08;
+}
+
+.border-ink {
+  border-color: #1A1A1A;
+}
+
+.bg-canvas {
+  background-color: #F2F2F2;
+}
+
+.bg-ink {
+  background-color: #1A1A1A;
+}
+
+.text-ink {
+  color: #1A1A1A;
+}
+
+.text-canvas {
+  color: #F2F2F2;
+}
+
+/* Geometric corner brackets */
+.corner-bracket-tl {
+  border-top: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+.corner-bracket-tr {
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+.corner-bracket-bl {
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+.corner-bracket-br {
+  border-bottom: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+/* Subtle cinematic film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Hide scrollbar for clean horizontal reel rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

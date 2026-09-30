@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-[#F2F2F2] text-[#1A1A1A] selection:bg-[#1A1A1A] selection:text-[#F2F2F2]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Safeguard against environment/wrapper "Cannot set property fetch of #<Window> which has only a getter"
+      (function() {
+        try {
+          var _nativeFetch = window.fetch;
+          var defineFetch = function(target) {
+            try {
+              var desc = Object.getOwnPropertyDescriptor(target, 'fetch');
+              if (!desc || !desc.set || !desc.writable) {
+                Object.defineProperty(target, 'fetch', {
+                  configurable: true,
+                  enumerable: true,
+                  get: function() {
+                    return _nativeFetch;
+                  },
+                  set: function(val) {
+                    _nativeFetch = val;
+                  }
+                });
+              }
+            } catch (err) {}
+          };
+          defineFetch(window);
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            defineFetch(Window.prototype);
+          }
+        } catch (e) {}
+
+        // Global uncaught error listener to suppress duplicate iframe/extension fetch setter errors
+        window.addEventListener('error', function(event) {
+          if (event && event.message && event.message.indexOf('property fetch') !== -1 && event.message.indexOf('getter') !== -1) {
+            if (typeof event.preventDefault === 'function') {
+              event.preventDefault();
+            }
+            return true;
+          }
+        }, true);
+      })();
+    </script>
+    <title>Saksham Tiwari — Editor & Film Maker</title>
+    <meta name="description" content="Saksham Tiwari is an editor and filmmaker creating cinematic reels, visual stories and short-form content." />
+    <meta property="og:title" content="Saksham Tiwari — Editor & Film Maker" />
+    <meta property="og:description" content="Saksham Tiwari is an editor and filmmaker creating cinematic reels, visual stories and short-form content." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F2F2F2" />
+
+    <!-- Google Fonts: Playfair Display, Cinzel, Plus Jakarta Sans, Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#F2F2F2] text-[#1A1A1A] antialiased overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
