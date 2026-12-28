@@ -17,17 +17,17 @@ export default function Contact({ initialScope }: ContactProps) {
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitted(true);
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('kt370958@gmail.com');
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const handleCopyEmail = (email: string) => {
+    navigator.clipboard.writeText(email);
+    setCopiedEmail(email);
+    setTimeout(() => setCopiedEmail(null), 2000);
   };
 
   const generateMailto = () => {
@@ -118,28 +118,34 @@ export default function Contact({ initialScope }: ContactProps) {
 
               {/* Email Card */}
               <div className="p-6 bg-[#FFFFFF] border border-[#e0e0e0]">
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[10px] tracking-widest uppercase opacity-60 font-bold">
                     OFFICIAL EMAIL
                   </span>
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={handleCopyEmail}
-                      title="Copy email to clipboard"
-                      className="p-1 rounded text-[#1d1d1f]/60 hover:text-[#1d1d1f] transition-colors"
-                    >
-                      {copiedEmail ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    </button>
-                    <Mail className="w-4 h-4 text-[#1d1d1f]" />
-                  </div>
+                  <Mail className="w-4 h-4 text-[#1d1d1f]" />
                 </div>
-                <a
-                  href="mailto:kt370958@gmail.com"
-                  className="font-mono text-lg sm:text-xl font-bold text-[#1d1d1f] hover:opacity-60 transition-opacity break-all"
-                >
-                  kt370958@gmail.com
-                </a>
-                <p className="text-xs text-[#1d1d1f]/70 mt-1 font-sans">
+                <div className="space-y-2">
+                  {['kt370958@gmail.com', 'sakshamt.work@gmail.com'].map((email) => (
+                    <div key={email} className="flex items-center justify-between gap-2">
+                      <a
+                        href={`mailto:${email}`}
+                        className="font-mono text-base sm:text-lg font-bold text-[#1d1d1f] hover:opacity-60 transition-opacity break-all"
+                      >
+                        {email}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyEmail(email)}
+                        title={`Copy ${email} to clipboard`}
+                        aria-label={`Copy ${email} to clipboard`}
+                        className="p-1.5 rounded text-[#1d1d1f]/60 hover:text-[#1d1d1f] transition-colors shrink-0"
+                      >
+                        {copiedEmail === email ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-[#1d1d1f]/70 mt-2 font-sans">
                   For footage drive links, project briefs, and detailed proposals.
                 </p>
               </div>
@@ -169,6 +175,15 @@ export default function Contact({ initialScope }: ContactProps) {
                     className="flex items-center justify-between text-[#1d1d1f] hover:opacity-60 transition-opacity"
                   >
                     <span>@skywithsakshamm</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="https://instagram.com/liftbysakshamm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between text-[#1d1d1f] hover:opacity-60 transition-opacity"
+                  >
+                    <span>@liftbysakshamm</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </div>

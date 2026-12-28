@@ -94,6 +94,15 @@ export default function Footer({ isOwner = false, onOpenOwnerLogin }: FooterProp
                 <Instagram className="w-3.5 h-3.5" />
                 <span>@skywithsakshamm</span>
               </a>
+              <a
+                href="https://instagram.com/liftbysakshamm"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-[#0066cc] transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                <span>@liftbysakshamm</span>
+              </a>
             </div>
           </div>
 
@@ -116,6 +125,13 @@ export default function Footer({ isOwner = false, onOpenOwnerLogin }: FooterProp
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>kt370958@gmail.com</span>
+              </a>
+              <a
+                href="mailto:sakshamt.work@gmail.com"
+                className="flex items-center gap-2 hover:text-[#0066cc] transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>sakshamt.work@gmail.com</span>
               </a>
             </div>
           </div>
